@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deception Analysis System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="disclaimer-banner">
+        ⚠️ <strong>Important Notice:</strong> This system is an educational simulation and behavioral analysis tool, NOT a real lie detector. It estimates stress based on general patterns but cannot definitively determine deception.
+    </div>
+
+    <header class="app-header">
+        <h1>AI Deception Analysis System</h1>
+        <p>Real-time Voice & Facial Emotion Monitoring</p>
+    </header>
+
+    <main class="dashboard">
+        <section class="video-section card glass">
+            <h2>Live Feed (Face Analysis)</h2>
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline muted></video>
+                <div class="overlay-emotion" id="emotion-badge">Neutral</div>
+            </div>
+            <div class="controls">
+                <button id="start-btn" class="btn primary">Start Analysis</button>
+                <button id="stop-btn" class="btn secondary" disabled>Stop Analysis</button>
+            </div>
+        </section>
+
+        <section class="audio-section card glass">
+            <h2>Audio Analysis</h2>
+            <div class="audio-visualizer">
+                <canvas id="waveform-canvas"></canvas>
+            </div>
+            <div class="status-indicator" id="audio-status">Microphone Ready</div>
+        </section>
+
+        <section class="result-section card glass highlight">
+            <h2>Combined Analysis Result</h2>
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="confidence-score">--</span><span class="percent">%</span>
+                </div>
+                <div class="score-label">Confidence Score</div>
+            </div>
+            <div class="details">
+                <div class="detail-item">
+                    <span>Stress Level:</span>
+                    <strong id="stress-level" class="badge">N/A</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Face Emotion:</span>
+                    <strong id="avg-emotion" class="badge">N/A</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
